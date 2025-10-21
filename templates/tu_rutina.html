@@ -1,0 +1,385 @@
+<!--<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='tu_rutina.css') }}">
+  <title>Elige tu práctica</title>
+</head>
+<body>
+  <div class="background"></div>
+  <div class="overlay"></div>
+
+  <div class="menu">
+    <h1>Elige tu práctica</h1>
+    <div class="contenedor">
+      <div>
+        <span>Duración</span>
+        <strong>15 Minutos</strong>
+      </div>
+      <div>
+        <span>Estilo</span>
+        <select class="estilo1" id="estilo">
+        <option value="vinyasa"><strong>Vinyasa</strong></option>
+        <option value="hatha"><strong>Hatha</strong></option>
+        <option value="kundalini"><strong>Kundalini</strong></option>
+      </select>
+      </div>
+      <div>
+        <span>Nivel</span>
+        <select class="estilo1" id="estilo">
+        <option value="principiante"><strong>Principiante</strong></option>
+        <option value="intermedio"><strong>Intermedio</strong></option>
+        <option value="avanzado"><strong>Avanzado</strong></option>
+      </select>
+      </div>
+    </div>
+    
+  </div>
+</body>
+</html>-->
+
+
+<!--<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='tu_rutina.css') }}">
+  <title>Elige tu práctica</title>
+</head>
+<body>
+  <div class="background"></div>
+  <div class="overlay"></div>
+
+  <div class="menu" id="menu-contenedor">
+    <div class="menu">
+    <h1>Elige tu práctica</h1>
+
+    <form method="POST" action="{{ url_for('tu_rutina') }}">
+      <div class="contenedor">
+        <div>
+          <span>Duración</span>
+          <strong>15 Minutos</strong>
+        </div>-->
+
+        <!--<div>
+          <span>Estilo</span>
+          <select name="estilo" class="estilo1" required>
+            {% for estilo in estilos %}
+            <option value="{{ estilo.id }}">{{ estilo.nombre }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div>
+          <span>Nivel</span>
+          <select name="nivel" class="estilo1" required>
+            {% for nivel in niveles %}
+            <option value="{{ nivel.id }}">{{ nivel.nombre }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="button"><strong>EMPEZAR</strong></button>
+    </form>
+   </div>
+  </div>
+    {% if videos %}
+    <div class="videos">
+      <h2>Videos recomendados:</h2>
+      <ul>
+        {% for video in videos %}
+          <li>
+            <iframe width="560" height="315" 
+                    src="{{ video.url | replace('watch?v=', 'embed/') }}" 
+                    frameborder="0" allowfullscreen>
+            </iframe>
+            <p>{{ video.titulo }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  
+  
+  {% if videos %}
+  <div class="videos" id="video-list">
+    <h2>Videos recomendados:</h2>
+      <ul>
+        {% for video in videos %}
+        <li>
+          <iframe width="560" height="315"
+                  src="{{ video.url | replace('watch?v=', 'embed/') }}"
+                  frameborder="0" allowfullscreen>
+          </iframe>
+          <p>{{ video.titulo }}</p>
+          <button class="ver-video" data-index="{{ loop.index0 }}">Ver video</button>
+        </li>
+        {% endfor %}
+      </ul>
+  </div>
+ Reproductor oculto-->
+<!--<div class="reproductor_video" id="video-play" style="display: none;">
+  <h2 id="titulo_video"></h2>
+  <iframe id="video-frame" class="video-frame"
+          width="800" height="450"
+          src="" frameborder="0" allowfullscreen>
+  </iframe>
+
+  <div class="controles">
+    <button class="prev" id="prev-video">⬅ Anterior</button>
+    <button class="sig" id="sig-video">Siguiente ➡</button>
+    <button class="volver" id="volver_lista">Volver a la lista</button>
+  </div>
+</div>
+
+ Guardar los datos de los videos como JSON-->
+<!--<script id="videos-data" type="application/json">
+    {{ videos | tojson }}
+</script>
+{% endif %}
+
+
+</body>
+</html>-->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='tu_rutina.css') }}">
+  <title>Elige tu práctica</title>
+</head>
+<body>
+    <header class="header">
+       <a href="#" class="logo"><img src="static/img/104.png" alt=""></a>
+      <nav class="navbar">
+         <a href="{{ url_for('home') }}">Home</a>
+         <a href="{{ url_for('cuenta') }}">Cuenta</a>
+         <a href="{{ url_for('cerrar_sesion') }}">Cerrar Sesión</a>
+      </nav>
+    </header>
+
+  <div class="background"></div>
+  <div class="overlay"></div>
+
+  <div class="menu" id="menu-contenedor">
+    <h1>Elige tu práctica</h1>
+
+    <form method="POST" action="{{ url_for('tu_rutina') }}">
+      <div class="contenedor">
+        <div>
+          <span>Estilo</span>
+          <select name="estilo" class="estilo1" required>
+          {% for estilo in estilos %}
+            <option value="{{ estilo.id }}" {% if estilo.id == selected_estilo_id %}selected{% endif %}>
+          {{ estilo.nombre }}
+            </option>
+          {% endfor %}
+          </select>
+        </div>
+        <div>
+          <span>Nivel</span>
+          <select name="nivel" class="estilo1" required>
+          {% for nivel in niveles %}
+          <option value="{{ nivel.id }}" {% if nivel.id == selected_nivel_id %}selected{% endif %}>
+          {{ nivel.nombre }}
+          </option>
+          {% endfor %}
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="button"><strong>EMPEZAR</strong></button>
+    </form>
+  </div>
+  </div>
+
+  {% if videos %}
+  <h2>Videos recomendados:</h2>
+  <div class="videos" id="video-list">
+    
+    <ul>
+      {% for video in videos %}
+      <li>
+        <iframe width="342" height="198"
+                src="{{ video.url | replace('watch?v=', 'embed/') }}"
+                frameborder="0" allowfullscreen>
+        </iframe>
+        <p>{{ video.titulo }}</p>
+        <button class="ver-video" data-index="{{ loop.index0 }}">Ver video</button>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <!-- Reproductor oculto -->
+  <div class="reproductor_video" id="video-play" style="display: none;">
+    <h3 id="titulo_video"></h3>
+    <iframe id="video-frame" class="video-frame"
+            width="800" height="450"
+            src="" frameborder="0" allowfullscreen>
+            controls="0"
+    </iframe>
+
+    <div class="controles">
+      <button class="prev" id="prev-video">⬅ Anterior</button>
+      <button class="sig" id="sig-video">Siguiente ➡</button>
+      <button class="volver" id="volver_lista">Volver a la lista</button>
+    </div>
+  </div>
+
+  <!-- Guardar los datos de los videos como JSON -->
+  <script id="videos-data" type="application/json">
+    {{ videos | tojson }}
+  </script>
+
+  <script>
+    const videos = JSON.parse(document.getElementById('videos-data').textContent);
+    let currentIndex = 0;
+
+    const videoPlay = document.getElementById('video-play');
+    const videoFrame = document.getElementById('video-frame');
+    const tituloVideo = document.getElementById('titulo_video');
+    const videoList = document.getElementById('video-list');
+
+    function mostrarVideo(index) {
+      currentIndex = index;
+      videoFrame.src = videos[index].url.replace('watch?v=', 'embed/');
+      tituloVideo.textContent = videos[index].titulo;
+      videoList.style.display = 'none';
+      videoPlay.style.display = 'block';
+    }
+
+    function volverLista() {
+      videoPlay.style.display = 'none';
+      videoList.style.display = 'block';
+    }
+
+    document.querySelectorAll('.ver-video').forEach(btn => {
+      btn.addEventListener('click', e => {
+        mostrarVideo(parseInt(e.target.dataset.index));
+      });
+    });
+
+    document.getElementById('volver_lista').addEventListener('click', volverLista);
+
+    document.getElementById('prev-video').addEventListener('click', () => {
+      let index = (currentIndex - 1 + videos.length) % videos.length;
+      mostrarVideo(index);
+    });
+
+    document.getElementById('sig-video').addEventListener('click', () => {
+      let index = (currentIndex + 1) % videos.length;
+      mostrarVideo(index);
+    });
+  </script>
+  {% endif %}
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

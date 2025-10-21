@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Boxicons desde CDN -->
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+  <title>YogaZen | Login / Registro</title>
+</head>
+<body>
+  <div class="container1">
+    <!-- 🔹 LADO IZQUIERDO -->
+    <div class="left-text">
+      <h2>"Encuentra tu equilibrio interior"</h2>
+      <p>Conecta cuerpo, mente y alma con <strong>YogaZen</strong> </p>
+    </div>
+
+    <!-- 🔹 LADO DERECHO -->
+    <div class="forms-wrapper">
+      <!-- LOGIN BOX -->
+      <div class="login_box">
+        <div class="login-header">
+          <span>Login</span>
+        </div>
+        <a href="#" class="logo"><img src="static/img/104.0.png" alt=""></a>
+        <form action="{{ url_for('login_usuario') }}" method="post" class="form-login">
+          <div class="input_box">
+            <input type="text" id="user-login" name="correo" class="input-field" required>
+            <label for="user-login" class="label">Correo</label>
+            <i class="bx bx-user icon"></i>
+          </div>
+
+          <div class="input_box">
+            <input type="password" id="pass-login" name="contrasena" class="input-field" required>
+            <label for="pass-login" class="label">Contraseña</label>
+            <i class="bx bx-lock icon"></i>
+          </div>
+
+          <div class="remember-forgot">
+            <div class="remember-me">
+              <input type="checkbox" id="remember">
+              <label for="remember">Recuerda mis datos</label>
+            </div>
+            <div class="forgot">
+              <a href="{{ url_for('forgot_password') }}">Olvidé mi contraseña</a>
+            </div>
+          </div>
+
+          <div class="input_box">
+            <input type="submit" class="input-submit" value="Login">
+          </div>
+
+          <a href="{{ url_for('login_google') }}" class="btn-google">
+            <img src="https://developers.google.com/identity/images/g-logo.png" width="20">
+            Iniciar sesión con Google
+          </a>
+        </form>
+
+        <div class="register">
+          <span>¿No tienes cuenta? 
+            <label for="toggle" class="link">Regístrate</label>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>
